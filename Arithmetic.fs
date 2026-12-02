@@ -34,21 +34,25 @@ let private calculate operation left right =
     | Ok a, Ok b -> Ok (operation a b)
 
 /// Add two non-negative numeric inputs.
-let add (left: obj) (right: obj) : Result<float, string> =
-    calculate (+) left right
+let add =
+    fun (left: obj) (right: obj) ->
+        calculate (+) left right
 
 /// Subtract two non-negative numeric inputs; the result may be negative.
-let subtract (left: obj) (right: obj) : Result<float, string> =
-    calculate (-) left right
+let subtract =
+    fun (left: obj) (right: obj) ->
+        calculate (-) left right
 
 /// Multiply two non-negative numeric inputs.
-let multiply (left: obj) (right: obj) : Result<float, string> =
-    calculate (*) left right
+let multiply =
+    fun (left: obj) (right: obj) ->
+        calculate (*) left right
 
 /// Divide two non-negative numeric inputs, guarding against division by zero.
-let divide (left: obj) (right: obj) : Result<float, string> =
-    match validate left, validate right with
-    | Error message, _ -> Error message
-    | _, Error message -> Error message
-    | Ok _, Ok 0.0 -> Error "Division by zero is not allowed."
-    | Ok a, Ok b -> Ok (a / b)
+let divide =
+    fun (left: obj) (right: obj) ->
+        match validate left, validate right with
+        | Error message, _ -> Error message
+        | _, Error message -> Error message
+        | Ok _, Ok 0.0 -> Error "Division by zero is not allowed."
+        | Ok a, Ok b -> Ok (a / b)
