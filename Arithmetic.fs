@@ -34,23 +34,24 @@ let private calculate operation left right =
     | Ok a, Ok b -> Ok (operation a b)
 
 /// Add two non-negative numeric inputs.
-let add =
-    fun (left: obj) (right: obj) ->
-        calculate (+) left right
+let add (left: obj) =
+    function
+    | right -> calculate (+) left right
 
 /// Subtract two non-negative numeric inputs; the result may be negative.
-let subtract =
-    fun (left: obj) (right: obj) ->
-        calculate (-) left right
+let subtract (left: obj) =
+    function
+    | right -> calculate (-) left right
 
 /// Multiply two non-negative numeric inputs.
-let multiply =
-    fun (left: obj) (right: obj) ->
-        calculate (*) left right
+let multiply (left: obj) =
+    function
+    | right -> calculate (*) left right
 
 /// Divide two non-negative numeric inputs, guarding against division by zero.
-let divide =
-    fun (left: obj) (right: obj) ->
+let divide (left: obj) =
+    function
+    | right ->
         match validate left, validate right with
         | Error message, _ -> Error message
         | _, Error message -> Error message
