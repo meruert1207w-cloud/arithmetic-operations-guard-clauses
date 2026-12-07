@@ -1,31 +1,60 @@
-function arithmetic(operation, left, right) {
-  for (const [name, value] of [["left", left], ["right", right]]) {
-    if (value === null || value === undefined) {
-      return { ok: false, error: `${name} input cannot be null or undefined.` };
-    }
-    if (typeof value !== "number" || !Number.isFinite(value)) {
-      return { ok: false, error: `${name} input must be a finite number.` };
-    }
-    if (value < 0) {
-      return { ok: false, error: `${name} input cannot be negative.` };
-    }
+function add(left, right) {
+  if (left === null || left === undefined || right === null || right === undefined) {
+    return { ok: false, error: "Inputs cannot be null or undefined." };
+  }
+  if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+    return { ok: false, error: "Inputs must be finite numbers." };
+  }
+  if (left < 0 || right < 0) {
+    return { ok: false, error: "Inputs cannot be negative." };
   }
 
-  switch (operation) {
-    case "add":
-      return { ok: true, value: left + right };
-    case "subtract":
-      return { ok: true, value: left - right };
-    case "multiply":
-      return { ok: true, value: left * right };
-    case "divide":
-      if (right === 0) {
-        return { ok: false, error: "Division by zero is not allowed." };
-      }
-      return { ok: true, value: left / right };
-    default:
-      return { ok: false, error: "Unknown arithmetic operation." };
-  }
+  return { ok: true, value: left + right };
 }
 
-module.exports = arithmetic;
+function subtract(left, right) {
+  if (left === null || left === undefined || right === null || right === undefined) {
+    return { ok: false, error: "Inputs cannot be null or undefined." };
+  }
+  if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+    return { ok: false, error: "Inputs must be finite numbers." };
+  }
+  if (left < 0 || right < 0) {
+    return { ok: false, error: "Inputs cannot be negative." };
+  }
+
+  return { ok: true, value: left - right };
+}
+
+function multiply(left, right) {
+  if (left === null || left === undefined || right === null || right === undefined) {
+    return { ok: false, error: "Inputs cannot be null or undefined." };
+  }
+  if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+    return { ok: false, error: "Inputs must be finite numbers." };
+  }
+  if (left < 0 || right < 0) {
+    return { ok: false, error: "Inputs cannot be negative." };
+  }
+
+  return { ok: true, value: left * right };
+}
+
+function divide(left, right) {
+  if (left === null || left === undefined || right === null || right === undefined) {
+    return { ok: false, error: "Inputs cannot be null or undefined." };
+  }
+  if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+    return { ok: false, error: "Inputs must be finite numbers." };
+  }
+  if (left < 0 || right < 0) {
+    return { ok: false, error: "Inputs cannot be negative." };
+  }
+  if (right === 0) {
+    return { ok: false, error: "Division by zero is not allowed." };
+  }
+
+  return { ok: true, value: left / right };
+}
+
+module.exports = { add, subtract, multiply, divide };
